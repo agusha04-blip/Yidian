@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:padding="6dp" android:background="@drawable/w_background" android:gravity="center_vertical">
+<LinearLayout android:id="@+id/face" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_vertical" android:paddingStart="14dp" android:paddingEnd="10dp" android:background="@drawable/w_card_front">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" >
+<TextView android:id="@+id/word" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/w_ink" android:textSize="18sp" android:ellipsize="end" android:maxLines="1" android:fontFamily="sans-serif-medium" android:textStyle="bold" android:text="自行车" />
+<TextView android:id="@+id/pinyin" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/w_primary" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" android:layout_marginStart="8dp" android:text="zhuōzi" />
+</LinearLayout>
+<TextView android:id="@+id/english" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/w_faint" android:textSize="13sp" android:ellipsize="end" android:maxLines="1" android:text="the bicycle" />
+</LinearLayout>
+<ImageView android:id="@+id/again" android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/w_again" android:background="@drawable/w_button_soft" android:scaleType="center" android:contentDescription="Again" android:layout_marginStart="6dp" android:visibility="gone" />
+<ImageView android:id="@+id/got" android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/w_check" android:background="@drawable/w_button" android:scaleType="center" android:contentDescription="Got it" android:layout_marginStart="6dp" android:visibility="gone" />
+<ImageView android:id="@+id/turn" android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/w_turn" android:background="@drawable/w_button" android:scaleType="center" android:contentDescription="Turn the card" android:layout_marginStart="6dp" />
+</LinearLayout>

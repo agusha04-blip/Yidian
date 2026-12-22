@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Yidian 一点</string>
+    <color name="page">#F6FAF6</color>
+    <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:statusBarColor">@color/page</item>
+        <item name="android:navigationBarColor">@color/page</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <!-- Widgets -->
+    <color name="w_surface">#F6FAF6</color>
+    <color name="w_row">#E1EAE5</color>
+    <color name="w_front">#CEE9DC</color>
+    <color name="w_ink">#2B3530</color>
+    <color name="w_faint">#57615C</color>
+    <color name="w_primary">#286A56</color>
+    <color name="w_on_primary">#E4FFF3</color>
+    <color name="w_soft_button">#CEE9DC</color>
+    <color name="w_on_soft">#3F574D</color>
+    <color name="w_white">#FFFFFF</color>
+    <dimen name="w_radius">28dp</dimen>
+    <string name="words_name">Daily words</string>
+    <string name="words_about">Today\'s 10 Chinese words with English</string>
+    <string name="cards_name">Flashcards</string>
+    <string name="cards_about">Practise Chinese without opening the app</string>
+</resources>

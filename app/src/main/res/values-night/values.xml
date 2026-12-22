@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="page">#0A0F0D</color>
+    <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/page</item>
+        <item name="android:statusBarColor">@color/page</item>
+        <item name="android:navigationBarColor">@color/page</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <!-- Widgets -->
+    <color name="w_surface">#0A0F0D</color>
+    <color name="w_row">#19211E</color>
+    <color name="w_front">#294038</color>
+    <color name="w_ink">#DDE8E2</color>
+    <color name="w_faint">#A3AEA8</color>
+    <color name="w_primary">#9FD1BE</color>
+    <color name="w_on_primary">#17483A</color>
+    <color name="w_soft_button">#294038</color>
+    <color name="w_on_soft">#ABC5BA</color>
+</resources>

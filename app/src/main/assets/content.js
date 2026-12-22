@@ -1,0 +1,78 @@
+// Ready-made lessons and chats, in Mandarin as spoken in mainland China.
+const LESSONS = [
+{id:"cafe",title:"Ordering a drink",sub:"Tea, coffee, bubble tea",words:["咖啡|coffee","奶茶|milk tea","绿茶|green tea","冰|ice, iced","热|hot","糖|sugar","大杯|large cup","打包|to take away"],
+phrases:["你好，我要一杯咖啡。|Hello, I'd like a coffee.","要热的还是冰的？|Hot or iced?","少糖，谢谢。|Less sugar, thanks.","不要冰。|No ice.","在这儿喝还是带走？|To drink here or take away?","一共多少钱？|How much is it altogether?"],
+tips:[["我要 is not rude","“我要” is simply “I'd like”. Add “谢谢” at the end and it's perfectly polite.","我要两杯绿茶，谢谢。|Two green teas, please."],["Count with a measure word","You can't say “one coffee”. You need a word in between: “一杯” is one cup of.","三杯水|three glasses of water"],["Choose with 还是","In a question, “还是” means “or”.","喝茶还是喝咖啡？|Tea or coffee?"]]},
+{id:"taxi",title:"Taking a taxi",sub:"Around town",words:["出租车|taxi","司机|driver","地址|address","机场|airport","酒店|hotel","左转|to turn left","右转|to turn right","堵车|traffic jam"],
+phrases:["师傅，我去火车站。|Driver, I'm going to the railway station.","请开快一点儿。|Please drive a little faster.","前面左转。|Turn left ahead.","还有多远？|How much further is it?","就停这儿吧。|Just stop here.","可以用手机付钱吗？|Can I pay by phone?"],
+tips:[["师傅 for the driver","It means “master” and is a respectful way to speak to drivers and repair people.","师傅，您好！|Hello, driver!"],["吧 makes it gentle","“吧” at the end turns an order into a suggestion.","走吧。|Let's go."],["一点儿 for “a bit”","Put it after an adjective: a bit faster, a bit cheaper.","慢一点儿。|A bit slower."]]},
+{id:"market",title:"At the market",sub:"Prices and bargaining",words:["苹果|apple","西瓜|watermelon","香蕉|banana","新鲜|fresh","斤|half a kilo","便宜|cheap","贵|expensive","袋子|bag"],
+phrases:["这个多少钱？|How much is this?","苹果怎么卖？|How are the apples sold?","五块钱一斤。|Five yuan for half a kilo.","太贵了！|Too expensive!","便宜一点儿，好吗？|A little cheaper, okay?","我要两斤。|I'll take a kilo."],
+tips:[["斤 is 500 grams","Food is priced by the “斤”, so “两斤” is one kilo.","三斤香蕉|a kilo and a half of bananas"],["块 is the spoken yuan","Written “元”, but everyone says “块”.","十块钱|ten yuan"],["太…了","Wrap an adjective in these for “too” or “so”.","太好了！|Great!"]]},
+{id:"neighbours",title:"Meeting people",sub:"Small talk",words:["名字|name","认识|to know, to meet","高兴|happy","国家|country","英国人|British person","美国人|American person","住|to live","会|can, to know how to"],
+phrases:["你叫什么名字？|What's your name?","我叫安娜。|My name is Anna.","很高兴认识你。|Pleased to meet you.","你是哪国人？|Which country are you from?","我住在北京。|I live in Beijing.","我会说一点儿中文。|I can speak a little Chinese."],
+tips:[["一点儿 is a little","It's also the name of this app: “一点”. With “我会说” it's the most useful sentence you'll learn.","我会一点儿。|I know a little."],["Name, then nothing else","“叫” means “to be called”, so there is no “is” in the sentence.","他叫大卫。|He is called David."],["您 or 你","“您” is the polite “you”, for older people and customers.","您好！|Hello! (polite)"]]},
+{id:"doctor",title:"Seeing the doctor",sub:"Health",words:["医生|doctor","生病|to be ill","疼|to hurt","发烧|to have a fever","感冒|a cold","药|medicine","药店|pharmacy","休息|to rest"],
+phrases:["我不舒服。|I don't feel well.","我头疼。|I have a headache.","我发烧了。|I have a fever.","这儿疼。|It hurts here.","我对花生过敏。|I'm allergic to peanuts.","药店在哪儿？|Where is the pharmacy?"],
+tips:[["Body part + 疼","Just put them together, with no verb “to have”.","肚子疼|stomach ache"],["了 for a new situation","“了” at the end shows that something has changed.","我好了。|I'm better now."],["Emergency numbers","In mainland China, call 120 for an ambulance and 110 for the police.","请叫救护车！|Please call an ambulance!"]]},
+{id:"phone",title:"I lost my phone",sub:"Getting help",words:["手机|mobile phone","钱包|wallet","丢|to lose","找|to look for","帮|to help","警察|police officer","办法|way, solution","可能|maybe"],
+phrases:["你能帮我吗？|Can you help me?","我的手机丢了。|I've lost my phone.","可能在出租车上。|Maybe it's in the taxi.","我听不懂。|I don't understand.","请再说一遍。|Please say it again.","请说慢一点儿。|Please speak a bit slower."],
+tips:[["听不懂","“I hear but don't understand.” Put “不” in the middle to say you can't manage it.","我看不懂。|I can't read this."],["的 links owner and thing","It works like 's in English.","我的钱包|my wallet"],["再 is again","Put it before the verb.","再来一杯。|Another cup, please."]]},
+{id:"flat",title:"Viewing a flat",sub:"Finding a home",words:["房子|house, flat","房间|room","房租|rent","押金|deposit","房东|landlord","空调|air conditioner","电梯|lift","租|to rent"],
+phrases:["房租一个月多少钱？|How much is the rent a month?","押金要多少？|How much is the deposit?","有空调吗？|Is there air conditioning?","离地铁站近吗？|Is it close to the metro?","我可以看看吗？|May I have a look?","什么时候可以搬进来？|When can I move in?"],
+tips:[["离 for distance","“离” means “away from”: A 离 B 近, A is close to B.","我家离公司很远。|My home is far from work."],["Say the verb twice","“看看” is “have a quick look”. It sounds light and friendly.","我想想。|Let me think."],["有…吗 is “is there…?”","The same words also mean “do you have…?”","有热水吗？|Is there hot water?"]]},
+{id:"dinner",title:"Dinner with friends",sub:"Eating together",words:["火锅|hot pot","饺子|dumplings","筷子|chopsticks","辣|spicy","饱|full","干杯|cheers","请客|to treat someone","味道|taste, flavour"],
+phrases:["你想吃什么？|What do you want to eat?","我不能吃辣。|I can't eat spicy food.","这个很好吃！|This is delicious!","多吃点儿！|Have some more!","我吃饱了。|I'm full.","今天我请客。|Today it's on me.","我不吃肉。|I don't eat meat."],
+tips:[["The fight for the bill","Friends don't split: one person treats, and the next time it's someone else's turn. Offering is part of the evening.","下次我请。|Next time it's on me."],["很 before adjectives","“这个很好吃” needs “很”, but it hardly means “very”. It just links the two.","他很高。|He is tall."],["Chopstick manners","Don't stand your chopsticks upright in rice. It looks like incense for the dead.","请给我一双筷子。|Please give me a pair of chopsticks."]]}
+];
+// Chat lines: [speaker 0/1, Chinese, English, {term: explanation}].
+const CHATS = [
+{id:"hi",title:"What are you up to?",who:["小雨","阿杰"],lines:[
+[0,"在吗？","Are you there?",{"在吗":"Literally “exist?”. The classic way to start a chat. Many people find it annoying without a follow-up."}],
+[1,"在呢，怎么了？","I'm here, what's up?",{"怎么了":"What's wrong, what's up?"}],
+[0,"晚上有空吗？一起撸串！","Free tonight? Let's get skewers!",{"有空":"Literally “have emptiness”: to have free time.","撸串":"Slang for eating grilled skewers, usually outside, with beer."}],
+[1,"太累了，今天只想躺平。","Too tired. Today I just want to lie flat.",{"躺平":"“Lying flat”: giving up on the rat race and doing the minimum. Here, just doing nothing."}],
+[0,"别啊，我请客。","Oh, don't. My treat.",{"别啊":"“Don't!” A friendly protest: come on.","请客":"To pay for others."}],
+[1,"那我马上到！","Then I'll be right there!",{"马上":"Literally “on horseback”. Right away."}],
+[0,"哈哈，你真行。","Haha, you're something else.",{"真行":"“Really capable.” Praise or teasing, depending on the tone."}]]},
+{id:"late",title:"Running late",who:["丽丽","王明"],lines:[
+[0,"你到哪儿了？","Where have you got to?",{"到哪儿了":"Asks how far someone has come, not just where they are."}],
+[1,"快了快了，五分钟！","Nearly, nearly, five minutes!",{"快了":"“Soon.” Doubled, it often means the person hasn't left yet."}],
+[0,"你又放我鸽子？","Are you standing me up again?",{"放我鸽子":"Literally “release my pigeon”. To stand someone up."}],
+[1,"没有没有，堵车堵死了。","No, no, the traffic is terrible.",{"堵死了":"“Jammed to death.” Adding “死了” makes anything extreme."}],
+[0,"行吧，我先点菜。","Fine, I'll order first.",{"行吧":"“All right then.” Agreement without much joy."}],
+[1,"你最好了！","You're the best!",{"最好了":"“The best.” Used to thank or butter someone up."}],
+[0,"少来，快点儿！","Spare me, and hurry up!",{"少来":"“Less of that.” Don't try that with me."}]]},
+{id:"exam",title:"After the exam",who:["小林","陈晨"],lines:[
+[0,"考得怎么样？","How did the exam go?",{}],
+[1,"别提了，我太难了。","Don't mention it. My life is hard.",{"别提了":"“Don't bring it up.” It went badly.","我太难了":"“I'm too difficult.” A meme meaning “life is so hard for me”."}],
+[0,"没事儿，加油！","It's okay, you can do it!",{"没事儿":"No problem, never mind.","加油":"Literally “add oil”. Go for it, keep going! You'll hear it everywhere."}],
+[1,"你呢？学霸。","And you, star student?",{"学霸":"“Study tyrant”: someone who is brilliant at school. The opposite is “学渣”."}],
+[0,"还行吧，一般般。","Not bad, so-so.",{"还行":"Okay, not bad. Modest, even if it went very well.","一般般":"So-so, average."}],
+[1,"凡尔赛！","Humblebrag!",{"凡尔赛":"“Versailles”. Slang for boasting while pretending to complain."}],
+[0,"哈哈，走，吃饭去。","Haha, come on, let's go and eat.",{}]]},
+{id:"shop",title:"Shopping online",who:["安安","思思"],lines:[
+[0,"你看这个包，好看吗？","Look at this bag. Is it pretty?",{}],
+[1,"哇，绝了！多少钱？","Wow, amazing! How much?",{"绝了":"“Unmatched.” Slang for incredible, so good."}],
+[0,"打完折三百块。","Three hundred after the discount.",{"打完折":"“After the discount has been given.”"}],
+[1,"有点儿贵，不过质量不错。","A bit pricey, but the quality is good.",{"有点儿":"“A bit”, for things you don't like. For neutral things, use “一点儿”.","不错":"“Not wrong.” It means quite good."}],
+[0,"我被种草了。","I really want it now.",{"种草":"“Plant grass.” To make someone want a product. Buying it is “拔草”, pulling the grass."}],
+[1,"买买买！","Buy, buy, buy!",{"买买买":"The shopper's battle cry. Saying a verb three times shows excitement."}],
+[0,"下个月我要吃土了。","Next month I'll be eating dirt.",{"吃土":"“Eat soil.” To be so broke that there's nothing else left to eat."}]]},
+{id:"work",title:"Overtime again",who:["赵磊","孙悦"],lines:[
+[0,"还没下班？","Haven't you finished work yet?",{"下班":"To get off work."}],
+[1,"没呢，又加班。","Not yet. Overtime again.",{"加班":"“Add a shift”: to work overtime."}],
+[0,"你们公司太卷了。","Your company is so cut-throat.",{"卷":"Short for “内卷”: pointless competition in which everyone works harder and no one wins."}],
+[1,"没办法，打工人嘛。","What can you do? I'm just a worker.",{"没办法":"“There's no way”: it can't be helped.","打工人":"“Working person.” A joking name office workers give themselves."}],
+[0,"早点儿休息，别熬夜。","Get some rest early, don't stay up.",{"熬夜":"“Simmer the night”: to stay up late."}],
+[1,"知道啦，你也是。","I know, you too.",{"啦":"A softer, warmer “了”."}],
+[0,"辛苦了！","You've worked hard!",{"辛苦了":"“You've had it tough.” Said to thank people for their effort. English has no real match."}]]},
+{id:"newyear",title:"Going home for New Year",who:["小雪","大伟"],lines:[
+[0,"过年回家吗？","Are you going home for New Year?",{"过年":"To celebrate the Lunar New Year."}],
+[1,"回！票终于抢到了。","I am! I finally got a ticket.",{"抢":"“To grab, to snatch.” Trains sell out in seconds, so tickets have to be “snatched”."}],
+[0,"恭喜恭喜！","Congratulations!",{"恭喜":"Congratulations. At New Year you'll hear “恭喜发财”, wishing you wealth."}],
+[1,"就怕亲戚问我有没有对象。","I'm just afraid relatives will ask if I'm seeing anyone.",{"对象":"Literally “target, object”. A boyfriend or girlfriend."}],
+[0,"哈哈，年年都一样。","Haha, it's the same every year.",{"年年":"“Year year”: every year. Doubling can mean “every”."}],
+[1,"对了，记得给我发红包。","By the way, remember to send me a red envelope.",{"对了":"“Right!” Used when you remember something: by the way.","红包":"Money in a red envelope. Today it's mostly sent by phone."}],
+[0,"想得美！","In your dreams!",{"想得美":"“You think beautifully.” Dream on!"}]]}
+];
