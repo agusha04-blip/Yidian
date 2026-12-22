@@ -1,0 +1,43 @@
+name: Build APK
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Find the newest version
+        run: |
+          mkdir -p /tmp/all/repo
+          cp -r . /tmp/all/repo
+          n=0
+          while IFS= read -r z; do
+            n=$((n+1))
+            unzip -qo "$z" -d "/tmp/all/$n" || echo "Could not open $z"
+          done < <(find . -name '*.zip' -not -path './.git/*')
+          best=0
+          while IFS= read -r f; do
+            v=$(grep -oP 'versionCode \K\d+' "$f" || echo 0)
+            name=$(grep -oP 'versionName "\K[^"]+' "$f" || echo unknown)
+            echo "Found version $name (code $v) in $f"
+            if [ "$v" -gt "$best" ]; then best=$v; pick=$f; pickname=$name; fi
+          done < <(find /tmp/all -path '*/app/build.gradle' -exec grep -l app.yidian.chinese {} +)
+          if [ "$best" = 0 ]; then echo "No Yidian project found"; exit 1; fi
+          echo "Building version $pickname"
+          echo "SRC=$(dirname "$(dirname "$pick")")" >> "$GITHUB_ENV"
+          echo "VERSION=$pickname" >> "$GITHUB_ENV"
+      - name: Build
+        run: |
+          curl -fsSL -o /tmp/g.zip https://services.gradle.org/distributions/gradle-8.10.2-bin.zip
+          unzip -q /tmp/g.zip -d /tmp
+          cd "$SRC"
+          JAVA_HOME=$JAVA_HOME_17_X64 /tmp/gradle-8.10.2/bin/gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk "/tmp/Yidian-$VERSION.apk"
+      - name: Publish the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "v$VERSION-${{ github.run_number }}-${{ github.run_attempt }}" "/tmp/Yidian-$VERSION.apk" --latest --target "$GITHUB_SHA" --title "Yidian $VERSION" --notes "Open this page on your phone and tap Yidian-$VERSION.apk."
